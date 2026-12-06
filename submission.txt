@@ -1,0 +1,17 @@
+To: yrc-tech-team-ssn@ssn.edu.in
+Subject: SSN YRC Mega Online Activity 2026 - Website Development - [Project Title]
+
+Dear YRC Tech Team,
+
+Please find my submission for the Website Development activity.
+
+Name: [Your Name]
+Digital ID register number: [Register Number]
+Department and year: [Department, Year]
+Project title: Before the Water Rises
+Live URL: https://water-rises.vercel.app
+
+A scroll-driven flood and cyclone preparedness experience for students and families in Chennai and Tamil Nadu, with four decision stages, a live Ready Score and a printable emergency card. It is a single index.html that also opens by double-click.
+
+Regards,
+[Your Name]

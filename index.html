@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before the Water Rises | Flood and cyclone preparedness for Chennai and Tamil Nadu</title>
+<meta name="description" content="A scroll-through flood and cyclone preparedness guide for students and families in Chennai and Tamil Nadu. Make four stages of decisions, build your Ready Score, print your emergency card.">
+<meta name="theme-color" content="#04101f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#04101f;--deep:#072a45;--teal:#0f766e;--aqua:#5eead4;--txt:#eaf6fb;--mut:#b4cbd9;--card:rgba(5,20,36,.88);--line:rgba(120,220,230,.28);
+--disp:'Anton','Bebas Neue',Impact,'Haettenschweiler','Arial Narrow Bold','Arial Narrow',sans-serif;
+--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ink);color:var(--txt);font:400 1.05rem/1.6 var(--body);overflow-x:hidden}
+a{color:var(--aqua)}
+:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+.skip{position:absolute;left:8px;top:-60px;background:#fde68a;color:#000;padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+/* fixed art layers */
+.fx{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;pointer-events:none;overflow:hidden}
+#sky{z-index:0;background:linear-gradient(#030a14,#0b1e33 60%,#123049)}
+#dawn{z-index:0;background:linear-gradient(#0f4c5c,#2b7f86 55%,#f0c987 100%);opacity:0}
+#street{z-index:0;width:100%;height:100%;display:block}
+#rain{z-index:0}
+#water{z-index:1}
+.sea{position:absolute;left:0;right:0;top:0;height:calc(100dvh + 140px);will-change:transform;transform:translate3d(0,92vh,0)}
+.wv{position:absolute;left:0;right:0;height:80px;background-repeat:repeat-x;transform-origin:50% 100%;transform:scaleY(var(--amp,1))}
+.w1{top:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0 40C150 0 450 80 600 40C750 0 1050 80 1200 40V80H0Z' fill='%235eead4' fill-opacity='.3'/%3E%3C/svg%3E");background-size:1200px 80px;animation:a1 16s linear infinite}
+.w2{top:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0 40C150 0 450 80 600 40C750 0 1050 80 1200 40V80H0Z' fill='%2314b8a6' fill-opacity='.55'/%3E%3C/svg%3E");background-size:900px 80px;animation:a2 11s linear infinite}
+.w3{top:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0 40C150 0 450 80 600 40C750 0 1050 80 1200 40V80H0Z' fill='%230d6270'/%3E%3C/svg%3E");background-size:700px 80px;animation:a3 8s linear infinite}
+.fill{position:absolute;left:0;right:0;top:110px;bottom:0;background:linear-gradient(#0d6270,#064055 25%,#052a3d 60%,#031322)}
+@keyframes a1{to{background-position-x:1200px}}
+@keyframes a2{to{background-position-x:-900px}}
+@keyframes a3{to{background-position-x:700px}}
+/* layout */
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:56px;background:rgba(4,16,31,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand{font:1.05rem/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:14px 0}
+.score{display:flex;align-items:center;gap:8px;font:600 .8rem var(--body);white-space:nowrap}
+.score b{font:1.35rem/1 var(--disp);color:var(--aqua)}
+.meter{width:46px;height:6px;background:#12344f;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--aqua);transition:width .5s}
+#mb{width:44px;height:44px;border:1px solid var(--line);background:#0b2c47;color:#fff;border-radius:10px;font-size:1.25rem;cursor:pointer}
+nav#menu{display:none;position:absolute;right:8px;top:58px;background:#06192c;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:210px}
+nav#menu.open{display:block}
+nav#menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--txt);text-decoration:none;border-radius:8px;font-weight:600}
+nav#menu a:hover{background:#0b2c47}
+@media(min-width:900px){#mb{display:none}nav#menu{display:flex;position:static;background:none;border:0;padding:0;min-width:0}.brand{flex:0 0 auto;font-size:1.25rem}.meter{width:90px}header.top{padding:6px 24px;gap:18px}.score{margin-left:auto;order:3}}
+main{position:relative;z-index:2}
+section{padding:72px 16px;max-width:900px;margin:0 auto}
+.hero{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);display:flex;flex-direction:column;justify-content:center;padding-top:24px;padding-bottom:40px}
+.eyebrow{font:600 .8rem/1.5 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin:0 0 14px}
+h1,h2{font:400 clamp(2.6rem,11vw,6.5rem)/.92 var(--disp);text-transform:uppercase;letter-spacing:.015em;margin:0 0 18px}
+h2{font-size:clamp(2.1rem,7vw,4.2rem)}
+h3{font:600 1.15rem/1.4 var(--body);margin:0 0 14px}
+.lede{font-size:1.2rem;max-width:36em;color:#dcecf4;text-shadow:0 1px 8px #04101f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:30px;border:0;background:var(--aqua);color:#031322;font:700 1rem var(--body);text-decoration:none;cursor:pointer;margin:10px 10px 0 0}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--aqua)}
+.hint{color:var(--mut);font-size:.9rem;margin-top:22px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.kick{font:600 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin:0 0 8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:12px 14px;background:#0b2c47;color:#fff;border:2px solid #1c4a6b;border-radius:12px;font:inherit;font-size:1rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--aqua)}
+.opt:disabled{cursor:default;color:#fff;opacity:1}
+.opt .mk{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:.9rem;font-weight:700;margin-top:1px}
+.opt.right{background:#0d4d45;border-color:var(--aqua)}
+.opt.right .mk{background:var(--aqua);color:#031322;border-color:var(--aqua)}
+.opt.wrong{background:#4a2030;border-color:#fda4af}
+.opt.wrong .mk{background:#fda4af;color:#3b0a1a;border-color:#fda4af}
+.fb{margin-top:14px;font-size:.98rem;color:#e6f3f8}
+.fb strong{color:var(--aqua)}
+.fb.no strong{color:#fda4af}
+.src,.tag{display:inline-block;font:600 .75rem var(--body);letter-spacing:.04em;color:#c9e7ef;background:#0a3a4e;border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-top:12px}
+.alerts{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.alerts{grid-template-columns:1fr 1fr}}
+.al{border-radius:12px;padding:12px 14px;font-size:.95rem}
+.al b{display:block;font:1.4rem/1.1 var(--disp);letter-spacing:.05em;text-transform:uppercase}
+.al.g{background:#bbf7d0;color:#052e16}.al.y{background:#fde68a;color:#3a2a00}.al.o{background:#fdba74;color:#431407}.al.r{background:#b91c1c;color:#fff}
+.endnote{color:var(--mut);font-size:.95rem}
+/* card */
+.ecard{background:#f4fbfd;color:#06202f;border-radius:18px;padding:22px 18px;border:3px solid #0f766e}
+.ecard h2{color:#06202f;font-size:2.4rem}
+.ecard h3{font:1.5rem var(--disp);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 6px}
+.ecard label.f{display:block;font-weight:600;margin:8px 0}
+.ecard input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 12px;border:2px solid #0f766e;border-radius:10px;background:#fff;color:#06202f}
+.ecard ul{list-style:none;margin:0;padding:0}
+.ecard li label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.ecard input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;accent-color:#0f766e}
+.ecard table{width:100%;border-collapse:collapse}
+.ecard td{padding:8px 4px;border-bottom:1px solid #b9d4dc;vertical-align:top}
+.ecard td:first-child{font:1.5rem var(--disp);width:5.2em;color:#0b4f58}
+.ecard .note{font-size:.85rem;color:#37566a}
+.ecard .btn{background:#0f766e;color:#fff}
+ul.sources{padding-left:18px}ul.sources li{margin:8px 0}
+footer{position:relative;z-index:2;padding:36px 16px 56px;text-align:center;color:var(--mut);font-size:.9rem;background:rgba(3,19,34,.8)}
+footer p{max-width:44em;margin:8px auto}
+.rm-note{display:none;color:var(--mut);font-size:.9rem}
+.rm .rm-note{display:block}
+noscript p{background:#fde68a;color:#000;padding:12px;margin:0}
+@media print{
+ @page{margin:12mm}
+ body{background:#fff;color:#000}
+ .fx,header.top,main>section:not(#card),footer,.skip,.noprint{display:none!important}
+ #card{padding:0;max-width:none}
+ .ecard{border:2px solid #000;background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p>This guide uses JavaScript for the rising-water scene and the decision stages. Please enable it.</p></noscript>
+
+<div class="fx" id="sky" aria-hidden="true"></div>
+<div class="fx" id="dawn" aria-hidden="true"></div>
+<svg class="fx" id="street" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>
+<canvas class="fx" id="rain" aria-hidden="true"></canvas>
+<div class="fx" id="water" aria-hidden="true"><div class="sea" id="sea"><div class="fill"></div><div class="wv w1"></div><div class="wv w2"></div><div class="wv w3"></div></div></div>
+
+<header class="top">
+ <a class="brand" href="#top">Before the Water Rises</a>
+ <div class="score" role="status" aria-live="polite"><span>Ready Score</span><b id="sc">0</b><span class="meter" aria-hidden="true"><i id="scbar"></i></span></div>
+ <button id="mb" aria-expanded="false" aria-controls="menu" aria-label="Menu">&#9776;</button>
+ <nav id="menu" aria-label="Sections">
+  <a href="#warnings">Warnings</a><a href="#stage0">Descend</a><a href="#card">My card</a><a href="#sources">Sources</a>
+ </nav>
+</header>
+
+<main id="main">
+ <section class="hero" id="top">
+  <h1>Before the water rises</h1>
+  <p class="lede">A scroll-through guide for students and families in Chennai and Tamil Nadu. As you scroll, the water in a flooded street rises. Four stages of choices decide how ready you are for flood and cyclone season.</p>
+  <div><a class="btn" href="#warnings">Begin the descent &darr;</a><a class="btn alt" href="#card">Skip to emergency card</a></div>
+  <p class="rm-note">Reduced motion is on: the water stays calm and still while you read.</p>
+ </section>
+
+ <section id="warnings">
+  <p class="kick">First, read the sky</p>
+  <h2>Know your warnings</h2>
+  <div class="pane">
+   <p>Tamil Nadu's main rainy season is the <strong>northeast monsoon</strong>, mostly October to December, and cyclones that form over the Bay of Bengal can bring heavy rain and wind to the coast in the same months. Low-lying parts of Chennai can waterlog quickly. <span class="tag">IMD</span></p>
+   <p>The India Meteorological Department (IMD) colour-codes its weather warnings. Check them daily in the season:</p>
+   <div class="alerts">
+    <div class="al g"><b>Green</b>No warning. No action needed.</div>
+    <div class="al y"><b>Yellow</b>Be aware. Stay updated.</div>
+    <div class="al o"><b>Orange</b>Be prepared. Disruption is possible.</div>
+    <div class="al r"><b>Red</b>Take action. Follow official instructions.</div>
+   </div>
+   <span class="tag">IMD colour-coded warnings</span>
+   <p class="endnote">Follow IMD and Tamil Nadu State Disaster Management Authority (TNSDMA) for official alerts, and the Greater Chennai Corporation for local waterlogging updates.</p>
+  </div>
+ </section>
+
+ <div id="stages"></div>
+
+ <section id="card">
+  <p class="kick noprint">The way out</p>
+  <h2 class="noprint">Your emergency card</h2>
+  <p class="noprint" id="endmsg"></p>
+  <div class="ecard">
+   <h2>Emergency card</h2>
+   <label class="f" for="nm">Name (optional, stays on this page)</label>
+   <input type="text" id="nm" autocomplete="off" maxlength="60">
+   <label class="f" for="mp">Family meeting point (optional)</label>
+   <input type="text" id="mp" autocomplete="off" maxlength="80">
+   <p id="cardscore" style="margin:12px 0 0;font-weight:600"></p>
+   <h3>Checklist</h3>
+   <ul id="chk"></ul>
+   <h3>Helplines</h3>
+   <table>
+    <tr><td>112</td><td>National emergency number (police, fire, ambulance)</td></tr>
+    <tr><td>1070</td><td>State disaster control room, Tamil Nadu</td></tr>
+    <tr><td>1077</td><td>District disaster control room (toll-free)</td></tr>
+    <tr><td>1913</td><td>Greater Chennai Corporation: rain, waterlogging, tree-fall complaints</td></tr>
+    <tr><td>108 / 101</td><td>Ambulance / fire and rescue</td></tr>
+   </table>
+   <p class="note">Numbers are compiled from the TNSDMA disaster directory, the national 112 portal and press listings. They can change, so confirm them with your district collectorate and save them in your phone and on paper.</p>
+  </div>
+  <p class="noprint"><button class="btn" id="print">Print my card</button><button class="btn alt" id="again">Start again</button></p>
+ </section>
+
+ <section id="sources">
+  <h2>Sources</h2>
+  <p>Content is original wording based on the guidance of these bodies. Tags on each decision point to the body behind it. Always follow current official advice.</p>
+  <ul class="sources">
+   <li><a href="https://ndma.gov.in" rel="noopener">NDMA</a>: National Disaster Management Authority, India (flood and cyclone do's and don'ts)</li>
+   <li><a href="https://mausam.imd.gov.in" rel="noopener">IMD</a>: India Meteorological Department (colour-coded warnings, monsoon and cyclone information)</li>
+   <li><a href="https://tnsdma.tn.gov.in" rel="noopener">TNSDMA</a>: Tamil Nadu State Disaster Management Authority (disaster directory, helplines, shelters)</li>
+   <li><a href="https://chennaicorporation.gov.in" rel="noopener">GCC</a>: Greater Chennai Corporation (local waterlogging and complaint helpline)</li>
+   <li><a href="https://www.who.int/health-topics/floods" rel="noopener">WHO</a>: World Health Organization (floods, water safety, water-borne and vector-borne disease)</li>
+   <li><a href="https://www.ifrc.org" rel="noopener">IFRC</a> and <a href="https://indianredcross.org" rel="noopener">Indian Red Cross Society</a>: Red Cross movement (community preparedness, helping neighbours)</li>
+   <li><a href="https://www.undrr.org" rel="noopener">UNDRR</a>: United Nations Office for Disaster Risk Reduction (International Day for Disaster Risk Reduction, 13 October)</li>
+   <li><a href="https://112.gov.in" rel="noopener">112 India</a>: Ministry of Home Affairs emergency response system</li>
+  </ul>
+ </section>
+</main>
+
+<footer>
+ <p>Educational awareness only; not medical, legal or emergency advice.</p>
+ <p>Built by [Student Name], SSN College of Engineering, for SSN YRC Mega Online Activity 2026</p>
+</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const o=(t,f,ok)=>({t,f,ok:!!ok});
+const STAGES=[
+{k:'Stage 1 · Before',t:'Pack before the sky turns',i:'The calmest hour of a flood is the one before it. A few quiet minutes now save hours of panic later.',d:[
+ {q:'A cyclone warning is two days away. What goes in your family’s grab-and-go bag?',s:'NDMA',o:[
+  o('Just my phone and some snacks.','Phones run out of charge, and snacks do not help with illness or injury. A small kit covers light, power, water and first aid.'),
+  o('A torch, power bank, ORS sachets, a basic first-aid kit, drinking water and anyone’s regular medicines.','Light, useful and focused on the first days. Pack for the people in your home: infants, elders and anyone on regular medicine.',1),
+  o('A big suitcase with a week of clothes and valuables.','A heavy bag slows you on stairs and in water. Keep it light enough to carry while helping someone else.')]},
+ {q:'Your certificates, IDs and medical papers: where should they be?',s:'NDMA · IFRC',o:[
+  o('In the bottom drawer, where they always are.','Low shelves flood first. Moving papers up takes one minute.'),
+  o('I will grab them if the water comes.','Water can rise faster than expected, and searching in the dark is hard. Prepare ahead.'),
+  o('Sealed in a waterproof pouch kept high, with photos saved on my phone.','Paper is hard to replace and easily ruined. A pouch plus phone photos gives you two chances.',1)]}]},
+{k:'Stage 2 · Power and water',t:'Two dangerous things meet',i:'Water and electricity are a dangerous pair. Two calm decisions protect your home and your health.',d:[
+ {q:'Rain is entering the ground floor, but the switchboard is still dry. What is the safe move?',s:'NDMA',o:[
+  o('Wade to the meter board and switch it off.','Never stand in water near switches or wiring. If the board is already wet, stay away and ask the electricity board or a trained electrician for help.'),
+  o('Leave everything on; the appliances need to keep running.','Appliances can be replaced; you cannot. Water and live wiring can cause electric shock or fire.'),
+  o('Switch off the main now, with dry hands and dry footing, before water reaches any wiring.','Cutting power early removes the shock risk for everyone. Only do it while the area around the switch is completely dry.',1)]},
+ {q:'Supply water may turn muddy or unsafe. How do you keep drinking water safe?',s:'WHO · NDMA',o:[
+  o('Store clean water in covered containers beforehand; later, boil or treat it before drinking.','Covered stored water stays cleaner, and boiling or chlorine treatment helps when supply is unsafe.',1),
+  o('Drink floodwater if it looks clear.','Clear water can still carry germs. Floodwater can mix with sewage and chemicals.'),
+  o('Use the tap as usual; it is always safe.','Floods can contaminate piped water. Boil or treat it until authorities say supply is safe.')]}]},
+{k:'Stage 3 · During',t:'The water is in the street',i:'Fast choices matter most now, and the safest ones are often the slow, patient ones.',d:[
+ {q:'The road ahead is flooded but looks shallow, and you are late. What do you do?',s:'NDMA',o:[
+  o('Drive through slowly; the car is heavy.','Even a heavy vehicle can stall or drift, and a stalled engine leaves you stuck in rising water.'),
+  o('Stay back and wait or take another route; never walk or drive through floodwater.','Floodwater hides open drains, potholes, debris, currents and fallen wires. A road that looks shallow can still be deadly.',1),
+  o('Walk through quickly; it is only a few steps.','The danger is what you cannot see, and quick steps do not help. Wait for the water to fall or use a safe route.')]},
+ {q:'Authorities advise people in your area to move. When do you leave?',s:'NDMA · TNSDMA',o:[
+  o('When water enters the house.','By then roads may be cut and water may be moving. Leaving late is the riskiest option.'),
+  o('Early, when advised or when water starts rising, with my bag, towards higher ground or the nearest relief shelter.','Leaving early keeps roads usable and gives time to help others. Follow official advice on where to go.',1),
+  o('I will stay to guard my belongings.','Belongings can be replaced. Staying puts you, and the people who must reach you, at risk.')]},
+ {q:'An elderly neighbour lives alone and the street is filling. What helps most?',s:'Red Cross movement (IFRC)',o:[
+  o('Check on them early, help them leave with your group, and call the helpline if you cannot reach them safely.','Elders, children and people with disabilities need early help. Calling for trained rescue is a wise choice, not a failure.',1),
+  o('Everyone should look after themselves.','Neighbourhoods get through floods together. A call or a knock costs nothing.'),
+  o('Wade out alone and carry them through the water.','A lone rescue in moving water puts two people in danger. Call for help and guide them from a safe place.')]}]},
+{k:'Stage 4 · After',t:'The quiet hours',i:'The water is going down. The risks now are invisible ones: germs, mosquitoes and rumours.',d:[
+ {q:'Back home after the flood, which habits protect your family’s health?',s:'WHO',o:[
+  o('Walk barefoot while cleaning; any fever will pass by itself.','Floodwater can carry germs into small cuts. A fever after floods is worth a doctor’s visit.'),
+  o('Leave buckets and puddles; they will dry.','Standing water becomes a breeding place for mosquitoes. Empty and scrub containers.'),
+  o('Avoid floodwater, wash hands with soap and clean water, drink only boiled or treated water, clear standing water, and see a doctor for fever, diarrhoea or infected wounds.','Floods raise the risk of water-borne illness such as diarrhoea and mosquito-borne illness such as dengue and malaria. Clean water, clean hands and no standing water help a lot.',1)]},
+ {q:'A forwarded message says a dam has burst and everyone must flee. It has no named source. What now?',s:'IMD · TNSDMA · GCC',o:[
+  o('Forward it to every group, just in case.','Well-meant forwards can cause panic and jam roads and emergency lines.'),
+  o('Believe it because it has a photo.','Photos are often old or from another place. Check source and date.'),
+  o('Do not forward. Check IMD, TNSDMA, Greater Chennai Corporation or district officials first.','A pause protects neighbours from panic. Share only what official channels confirm.',1)]}]}
+];
+const CHK=['Torch, power bank and a charged phone','ORS sachets, first-aid kit and regular medicines','Drinking water in covered containers','IDs and papers in a waterproof pouch, plus phone photos','Key numbers written on paper','Know where the main electrical switch is, and keep dry footing','Know my nearest higher ground or relief shelter','Family meeting point agreed','Check IMD and TNSDMA alerts every day in the season'];
+const TOTAL=STAGES.reduce((a,s)=>a+s.d.length,0);
+let pts=0,done=0;
+
+// ---- build stages
+const host=$('#stages');
+STAGES.forEach((s,si)=>{
+ const sec=document.createElement('section');sec.id='stage'+si;
+ sec.innerHTML='<p class="kick">'+s.k+'</p><h2>'+s.t+'</h2><p class="lede">'+s.i+'</p>';
+ s.d.forEach((d,di)=>{
+  const a=document.createElement('article');a.className='pane';
+  const id='q'+si+'-'+di;
+  a.innerHTML='<h3 id="'+id+'">'+d.q+'</h3><div class="opts" role="group" aria-labelledby="'+id+'"></div><div class="fb" aria-live="polite"></div><span class="src">Source: '+d.s+'</span>';
+  const box=a.querySelector('.opts'),fb=a.querySelector('.fb');
+  d.o.forEach((op,oi)=>{
+   const b=document.createElement('button');b.type='button';b.className='opt';
+   b.innerHTML='<span class="mk" aria-hidden="true">'+'ABC'[oi]+'</span><span>'+op.t+'</span>';
+   b.addEventListener('click',()=>{
+    const btns=[...box.children];btns.forEach(x=>x.disabled=true);
+    const best=d.o.findIndex(x=>x.ok);
+    btns[best].classList.add('right');btns[best].querySelector('.mk').textContent='✓';
+    done++;
+    if(op.ok){pts++;fb.innerHTML='<strong>✓ Best choice.</strong> '+op.f}
+    else{b.classList.add('wrong');b.querySelector('.mk').textContent='✕';fb.className='fb no';
+     fb.innerHTML='<strong>Not quite, and that is okay.</strong> '+op.f+'<br><br><strong>A safer choice:</strong> '+d.o[best].f}
+    upScore();
+   });
+   box.appendChild(b);
+  });
+  sec.appendChild(a);
+ });
+ host.appendChild(sec);
+});
+$('#chk').innerHTML=CHK.map((c,i)=>'<li><label><input type="checkbox"> <span>'+c+'</span></label></li>').join('');
+
+// ---- score
+let score=0;
+function upScore(){
+ score=Math.round(100*pts/TOTAL);
+ $('#sc').textContent=score;$('#scbar').style.width=score+'%';
+ $('#cardscore').textContent='Ready Score: '+score+' / 100 ('+done+' of '+TOTAL+' decisions made)';
+ const m=done<TOTAL?'Make all '+TOTAL+' decisions on the way down, and the sky will clear as your score grows.':
+  score>=80?'The storm has passed and the water is calm. You made well-prepared choices; now share this card with your family.':
+  score>=50?'You are steadier than when you started. Read the safer choices again, then fill in the card below.':
+  'The sky is clearing, but there is more to learn. Scroll back up, read the safer choices, and try again.';
+ $('#endmsg').textContent=m;
+ render(true);
+}
+
+// ---- street art
+const svg=$('#street');
+(()=>{
+ let s='<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>';
+ let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ let x=-20;
+ while(x<1220){
+  const w=90+Math.floor(rnd()*80),h=200+Math.floor(rnd()*230),c=rnd()>.5?'#0b2036':'#0e2a46';
+  s+='<rect x="'+x+'" y="'+(700-h)+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+  for(let wy=700-h+20;wy<640;wy+=34)for(let wx=x+12;wx<x+w-18;wx+=26)
+   s+='<rect x="'+wx+'" y="'+wy+'" width="12" height="18" rx="2" fill="'+(rnd()>.6?'#ffc878':'#14324d')+'" opacity="'+(rnd()>.6?.85:.9)+'"/>';
+  x+=w+6+Math.floor(rnd()*14);
+ }
+ s+='<rect x="210" y="300" width="7" height="400" fill="#061321"/><rect x="170" y="318" width="90" height="5" fill="#061321"/><rect x="180" y="352" width="70" height="4" fill="#061321"/>';
+ s+='<path d="M175 322Q300 360 420 322M255 322Q150 380 40 330" stroke="#061321" stroke-width="2" fill="none"/>';
+ s+='<rect x="978" y="360" width="6" height="340" fill="#061321"/><path d="M981 362Q981 346 1010 346" stroke="#061321" stroke-width="5" fill="none"/><circle cx="1012" cy="352" r="60" fill="url(#lg)"/><circle cx="1012" cy="350" r="6" fill="#fff3c8"/>';
+ svg.innerHTML=s;
+})();
+
+// ---- motion engine
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const sea=$('#sea'),dawn=$('#dawn'),cv=$('#rain'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1,p=0,lvl=.05,calm=0,drops=[],raf=0;
+const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+function size(){
+ dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+ const n=Math.min(140,Math.round(W/9));drops=[];
+ for(let i=0;i<n;i++)drops.push({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*16,v:9+Math.random()*9});
+}
+function readP(){const m=document.documentElement.scrollHeight-innerHeight;p=m>0?Math.min(1,Math.max(0,scrollY/m)):0}
+function targetCalm(){return sm(.72,1,p)*(.3+.7*score/100)}
+function apply(){
+ sea.style.transform='translate3d(0,'+((1-lvl)*H).toFixed(1)+'px,0)';
+ sea.style.setProperty('--amp',(1-.6*calm).toFixed(3));
+ dawn.style.opacity=calm.toFixed(3);
+}
+function render(force){ // static / on-demand render
+ if(RM.matches){lvl=.1;calm=.3+.7*score/100;apply()}
+ else if(force&&!raf){readP();lvl=.05+.8*p;calm=targetCalm();apply()}
+}
+function frame(){
+ raf=0;
+ readP();
+ lvl+=((.05+.8*p)-lvl)*.08;calm+=(targetCalm()-calm)*.05;
+ apply();
+ cx.clearRect(0,0,W,H);
+ const a=.5*(1-calm);
+ if(a>.02){
+  cx.strokeStyle='rgba(180,220,255,'+a.toFixed(2)+')';cx.lineWidth=1;cx.beginPath();
+  for(const d of drops){cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.25,d.y+d.l);d.y+=d.v;d.x-=d.v*.25;if(d.y>H||d.x<-20){d.y=-d.l;d.x=Math.random()*(W+40)}}
+  cx.stroke();
+ }
+ start();
+}
+function start(){if(!raf&&!document.hidden&&!RM.matches)raf=requestAnimationFrame(frame)}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+function mode(){
+ document.documentElement.classList.toggle('rm',RM.matches);
+ stop();size();cx.clearRect(0,0,W,H);
+ sea.querySelectorAll('.wv').forEach(w=>w.style.animation=RM.matches?'none':'');
+ if(RM.matches)render();else{readP();start()}
+}
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+addEventListener('resize',()=>{size();render(true)});
+addEventListener('scroll',()=>{if(RM.matches)return;readP();start()},{passive:true});
+(RM.addEventListener?RM.addEventListener('change',mode):RM.addListener(mode));
+
+// ---- ui
+const mb=$('#mb'),menu=$('#menu');
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()}});
+$('#print').addEventListener('click',()=>window.print());
+$('#again').addEventListener('click',()=>{
+ pts=0;done=0;
+ host.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');b.querySelector('.mk').textContent='ABC'[[...b.parentNode.children].indexOf(b)]});
+ host.querySelectorAll('.fb').forEach(f=>{f.innerHTML='';f.className='fb'});
+ upScore();scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});
+});
+mode();upScore();
+})();
+</script>
+</body>
+</html>
